@@ -1,6 +1,7 @@
 require(compiler)
 # require(MASS)
-source("~/Dropbox/Code/R/common_src/occFns.R", chdir = TRUE)
+source("C:/Users/super/Dropbox/Code/R/common_src/occFns.R", chdir = TRUE)
+#source("~/Dropbox/Code/R/common_src/occFns.R", chdir = TRUE)
 
 getSpecimenMatFromAmandaMeasurements <- function(filename = "~/Dropbox/Code/R/dentalMeasurements/dat/amanda_specimens.csv") {
 	require(abind)

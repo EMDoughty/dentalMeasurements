@@ -762,7 +762,8 @@ plotRegimeBoxplot <- function(optList, prop, intervals, settings,
                               use_par = TRUE, regime.lab.cex = 1,
                               ylab = "Species Richness", ylab.line = 2.5, ylab.cex = 1,
                               ylim = NULL, yaxt = "n", 
-                              axis.at = NULL, cex.axis = 1,
+                              indiv.bg = FALSE,
+                              axis.at = NULL, cex.axis = 1, tck = -0.05,
                               text.col = "black",
                               axis.col.ticks="black", axis.col.axis = "black",
                               plot.legend = TRUE, legend.lwd = 5, legend.cex = 1, legend.seg.len = 1,
@@ -781,9 +782,27 @@ plotRegimeBoxplot <- function(optList, prop, intervals, settings,
   }
   for(xx in seq_len(length(regime.list)))
   {
+    if(indiv.bg)
+    {
       boxplot(prop[regime.list[[xx]],], 
-              ylab = ylab, ylim = ylim, xaxt = "n", yaxt = yaxt, cex.axis = cex.axis,
+              ylab = ylab, ylim = ylim, 
+              xaxt = "n", yaxt = yaxt, 
+              cex.axis = cex.axis, tck = tck,
+              col = NA, border = NA)
+      rect(par("usr")[1], par("usr")[3], par("usr")[2], par("usr")[4], 
+           col = "white", border = NA)
+      boxplot(prop[regime.list[[xx]],], 
+              ylab = ylab, ylim = ylim, 
+              xaxt = "n", yaxt = yaxt, 
+              cex.axis = cex.axis, tck = tck,
+              col = rainbow(ncol(prop)), add = TRUE)
+    } else {
+      boxplot(prop[regime.list[[xx]],], 
+              ylab = ylab, ylim = ylim, 
+              xaxt = "n", yaxt = yaxt, 
+              cex.axis = cex.axis, tck = tck,
               col = rainbow(ncol(prop)))
+    }
      if(yaxt == "n" & xx == 1) axis(side = 2, at = axis.at, labels = TRUE, col.ticks= axis.col.ticks, col.axis = axis.col.axis, cex.axis = cex.axis)
      if(yaxt == "n" & xx != 1) axis(side = 2, at = axis.at, labels = FALSE, col.ticks= axis.col.ticks, col.axis = axis.col.axis, cex.axis = cex.axis)
     
